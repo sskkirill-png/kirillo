@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>BotArena — 9 мини-игр с ботом</title>
+		<link rel="stylesheet" href="index.css" />
+	</head>
+	<body>
+		<header class="header">
+			<div class="container header-inner">
+				<div class="logo">🤖 Bot<span>Arena</span></div>
+				<div class="total-wins">
+					Побед над ботом: <span id="global-wins">0</span> 🏆
+				</div>
+			</div>
+		</header>
+		<section class="hero">
+			<div class="container hero-banner">
+				<img
+					src="https://i.pinimg.com/originals/45/02/d3/4502d3edf64d8d9fc6835ebd280da7d0.gif"
+					alt="Мопс баннер"
+					class="hero-pug"
+				/>
+				<div class="hero-text">
+					<h1>9 мини-игр против ботов</h1>
+					<p>Выбери любую игру из списка — она откроется на арене ниже.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="games container">
+			<div class="cards" id="catalog-grid"></div>
+		</section>
+		<section id="arena-anchor" class="play-zone container">
+			<div class="arena-card">
+				<h2 id="active-title">1. Уклонение от гранаты</h2>
+				<p class="subtitle" id="active-desc">
+					Уворачивайся от самонаводящейся гранаты 15 секунд!
+				</p>
+				<div id="panel-1" class="game-panel">
+					<div class="field-box" id="hunt-box">
+						<div class="player-unit" id="player-unit">😎</div>
+					</div>
+					<div class="bar">
+						<label for="bomb-count">Бомб:</label>
+						<select id="bomb-count" class="btn-action" onchange="initHunt()">
+							<option value="1" selected>1 💣</option>
+							<option value="2">2 💣</option>
+							<option value="3">3 💣</option>
+							<option value="5">5 💣 (Хаос)</option>
+						</select>
+						<span id="hunt-info">Продержись: 15.0 сек</span>
+						<button class="btn-action" onclick="initHunt()">Заново</button>
+					</div>
+				</div>
+				<div id="panel-2" class="game-panel hidden">
+					<div class="ttt-grid" id="ttt-grid"></div>
+					<div class="bar">
+						<span id="ttt-info">Твой ход (❌)</span>
+						<button class="btn-action" onclick="initTTT()">Новая партия</button>
+					</div>
+				</div>
+				<div id="panel-3" class="game-panel hidden">
+					<div class="field-box" id="wave-box">
+						<div class="defense-line">ЛИНИЯ ОБОРОНЫ БАЗЫ</div>
+					</div>
+					<div class="bar">
+						<span id="wave-info">Сбито: 0 / 15 | Жизни: ❤️❤️❤️</span>
+						<button class="btn-action" onclick="startWave()">Старт</button>
+					</div>
+				</div>
+				<div id="panel-4" class="game-panel hidden">
+					<div class="duel-faces">
+						<div class="face-card">
+							<div>Ты</div>
+							<div class="big-emoji" id="rps-me">❓</div>
+						</div>
+						<div class="vs">VS</div>
+						<div class="face-card">
+							<div>Бот</div>
+							<div class="big-emoji" id="rps-ai">🤖</div>
+						</div>
+					</div>
+					<div class="btn-row">
+						<button class="btn-choice" onclick="playRPS('✊')">
+							✊ Камень
+						</button>
+						<button class="btn-choice" onclick="playRPS('✌️')">
+							✌️ Ножницы
+						</button>
+						<button class="btn-choice" onclick="playRPS('🖐️')">
+							🖐️ Бумага
+						</button>
+					</div>
+					<div class="bar">
+						<span id="rps-info">Счёт до 3 побед: Ты 0 — 0 Бот</span>
+						<button class="btn-action" onclick="initRPS()">Сброс</button>
+					</div>
+				</div>
+				<div id="panel-5" class="game-panel hidden">
+					<div
+						class="reaction-pad pad-idle"
+						id="react-pad"
+						onclick="pressReaction()"
+					>
+						Нажми «Старт дуэли», дождись зелёного цвета и кликни быстрее бота!
+					</div>
+					<div class="bar">
+						<span id="react-info">Реакция бота: ~0.35 сек</span>
+						<button class="btn-action" onclick="startReaction()">
+							Старт дуэли
+						</button>
+					</div>
+				</div>
+				<div id="panel-6" class="game-panel hidden">
+					<p class="hint-text">
+						Бот загадал число от <strong>1 до 100</strong>. Угадай его за 7
+						попыток!
+					</p>
+					<div class="btn-row">
+						<input
+							type="number"
+							id="code-input"
+							min="1"
+							max="100"
+							placeholder="1-100"
+						/>
+						<button class="btn-choice" onclick="submitCode()">Взломать</button>
+					</div>
+					<div class="bar">
+						<span id="code-info">Осталось попыток: 7</span>
+						<button class="btn-action" onclick="initCode()">Новое число</button>
+					</div>
+				</div>
+				<div id="panel-7" class="game-panel hidden">
+					<div class="mole-grid" id="mole-grid"></div>
+					<div class="bar">
+						<span id="mole-info">Попаданий: 0 / 12 | Время: 20с</span>
+						<button class="btn-action" onclick="startMole()">Старт</button>
+					</div>
+				</div>
+				<div id="panel-8" class="game-panel hidden">
+					<div class="rope-wrap">
+						<div class="rope-names"><span>😎 ТЫ</span><span>🤖 БОТ</span></div>
+						<div class="rope-track">
+							<div class="rope-bar" id="rope-bar" style="width: 50%"></div>
+						</div>
+					</div>
+					<div class="btn-row">
+						<button class="btn-pull" onclick="pullRope()">
+							⚡ ТЯНУТЬ КАНАТ!
+						</button>
+					</div>
+					<div class="bar">
+						<span id="rope-info"
+							>Нажми кнопку, чтобы начать перетягивание!</span
+						>
+						<button class="btn-action" onclick="initRope()">Сброс</button>
+					</div>
+				</div>
+				<div id="panel-9" class="game-panel hidden">
+					<div class="virus-grid" id="virus-grid"></div>
+					<div class="bar">
+						<span id="virus-info"
+							>Открой 12 чистых ячеек (спрятано 4 вируса)</span
+						>
+						<button class="btn-action" onclick="initVirus()">
+							Новая сетка
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+		<footer class="footer">
+			<div class="container">
+				<img
+					src="https://i.pinimg.com/originals/5d/41/25/5d41258581a287c79edecc467cd8d5c7.gif"
+					alt="Танцующий мопс"
+					style="width: 120px; border-radius: 12px; margin-bottom: 8px"
+				/>
+				<p style="color: #22d3ee; font-size: 16px; font-weight: bold">
+					сайт зделал Kirillo
+				</p>
+			</div>
+		</footer>
+		<script src="script.js"></script>
+	</body>
+</html>
