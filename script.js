@@ -184,10 +184,25 @@ function initHunt() {
 	dodgeActive = true;
 	info.textContent = "Продержись: 15.0 сек (бомб: " + bombCount + ")";
 
-	box.onmousemove = e => {
+	function updateTarget(clientX, clientY) {
 		const rect = box.getBoundingClientRect();
-		targetX = e.clientX - rect.left - 19;
-		targetY = e.clientY - rect.top - 19;
+		targetX = clientX - rect.left - 19;
+		targetY = clientY - rect.top - 19;
+	}
+
+	box.onmousemove = e => updateTarget(e.clientX, e.clientY);
+
+	box.ontouchstart = e => {
+		if (e.touches.length > 0) {
+			updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+		}
+	};
+
+	box.ontouchmove = e => {
+		e.preventDefault();
+		if (e.touches.length > 0) {
+			updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+		}
 	};
 
 	tGrenade = setInterval(() => {
